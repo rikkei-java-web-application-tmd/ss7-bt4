@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tìm kiếm món</title>
+    <link rel="stylesheet" th:href="@{/static/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Tìm kiếm món</h2>
+
+    <form>
+        <label>Chọn loại món:</label>
+
+        <div class="search-box">
+            <select name="category">
+                <option value="">-- Tất cả --</option>
+                <option th:each="c : ${categories}"
+                        th:value="${c}"
+                        th:text="${c}">
+                </option>
+            </select>
+
+            <button type="submit">Tìm</button>
+        </div>
+    </form>
+
+    <a th:href="@{/merchant/dish/add}">Thêm món mới</a>
+</div>
+
+</body>
+</html>

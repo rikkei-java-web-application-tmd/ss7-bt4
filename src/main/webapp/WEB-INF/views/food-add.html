@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm món ăn</title>
+    <link rel="stylesheet" th:href="@{/static/css/style.css}">
+</head>
+<body>
+
+<div class="container" th:with="error=${error}, success=${success}">
+    <h2>Thêm món ăn</h2>
+
+    <p th:if="${error}" style="color:red" th:text="${error}"></p>
+    <p th:if="${success}" style="color:green" th:text="${success}"></p>
+
+    <form th:action="@{/merchant/food/add}"
+          th:object="${food}"
+          method="post"
+          enctype="multipart/form-data">
+
+        <label>Tên món:</label>
+        <input type="text" th:field="*{name}" />
+
+        <label>Danh mục:</label>
+        <select th:field="*{category}">
+            <option th:each="c : ${categories}"
+                    th:value="${c}"
+                    th:text="${c}">
+            </option>
+        </select>
+
+        <label>Giá:</label>
+        <input type="text" th:field="*{price}" />
+
+        <label>Hình ảnh:</label>
+        <input type="file" name="image" />
+
+        <button type="submit">Thêm</button>
+    </form>
+</div>
+
+</body>
+</html>
